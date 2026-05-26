@@ -1,0 +1,25 @@
+[Unit]
+Description=Servicio FastAPI
+After=network.target
+[Service]
+User=florezl
+WorkingDirectory=/home/florezl/estudiantes-fastapi
+ExecStart=/home/florezl/estudiantes-fastapi/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000
+Restart=always
+[Install]
+WantedBy=multi-user.targ
+
+# 5. Copiar el archivo service a systemd
+sudo cp fastapi_srv.service /etc/systemd/system/
+
+# 6. Recargar systemd
+sudo systemctl daemon-reload
+
+# 7. Iniciar el servicio
+sudo systemctl start fastapi_srv.service
+
+# 8. Revisar estado
+sudo systemctl status fastapi_srv.service
+
+# y si se quiere que empiece automaticamente al prender wsl
+sudo systemctl enable fastapi_srv.service
